@@ -143,7 +143,7 @@ const TXT = {
     students: 'Un enllaç per alumne (opcional)',
     listHint: 'Deixa-ho buit per crear un únic enllaç per a tota la classe. Si escrius els noms (un per línia), es crea un enllaç diferent per a cada alumne, amb el seu nom a la barra superior de l’examen.',
     note: 'Important: el formulari ha de tenir desactivat l’inici de sessió obligatori (Configuració → Respostes: no recollir correus ni limitar a 1 resposta; Publicar → Respondents: «Qualsevol persona amb l’enllaç») i no pot tenir pujada de fitxers. Sense l’extensió no es pot bloquejar copiar, seleccionar ni fer captures, ni enviar automàticament.',
-    go: 'Generar enllaç', copy: 'Copiar', copyLink: 'Copiar enllaç', copied: 'Copiat', error: 'Error',
+    go: 'Generar enllaç', copy: 'Copiar', copyLink: 'Copiar enllaç', copyTest: 'Copiar enllaç de prova (només professorat)', copied: 'Copiat', error: 'Error',
     copyAll: 'Copiar tots (alumne + enllaç)', general: 'Enllaç per a tota la classe',
     badLink: 'L’enllaç no és vàlid. Ha de ser el de respondre (docs.google.com/forms/…/viewform), no el d’edició ni forms.gle.',
     badRange: 'La data límit ha de ser posterior a l’inici.', past: 'La data límit ja ha passat.',
@@ -169,6 +169,7 @@ const TXT = {
     finalizado: 'Examen finalitzat. Ja pots tancar aquesta pestanya.',
     badForm: 'Enllaç no vàlid: no hi ha un formulari de Google correcte.',
     protTxt: 'Es bloqueja seleccionar, copiar i fer captures de pantalla.',
+    graciaTxt: 'Durant els primers 45 segons pots acceptar les cookies del formulari sense penalització.',
     comprobando: 'Comprovant l’extensió…',
     calExt: 'Aquest examen requereix l’extensió «Temporitzador per a formularis». Instal·la-la (o demana-la al professorat) i prem Tornar-ho a provar.',
     copiar: 'No es permet copiar ni enganxar', comando: 'No es permeten combinacions de tecles', captura: 'Intent de captura de pantalla'
@@ -185,7 +186,7 @@ const TXT = {
     students: 'Un enlace por alumno (opcional)',
     listHint: 'Déjalo vacío para crear un único enlace para toda la clase. Si escribes los nombres (uno por línea), se crea un enlace distinto para cada alumno, con su nombre en la barra superior del examen.',
     note: 'Importante: el formulario debe tener desactivado el inicio de sesión obligatorio (Configuración → Respuestas: no recopilar correos ni limitar a 1 respuesta; Publicar → Respondedores: «Cualquier persona con el enlace») y no puede tener subida de archivos. Sin la extensión no se puede bloquear copiar, seleccionar ni hacer capturas, ni enviar automáticamente.',
-    go: 'Generar enlace', copy: 'Copiar', copyLink: 'Copiar enlace', copied: 'Copiado', error: 'Error',
+    go: 'Generar enlace', copy: 'Copiar', copyLink: 'Copiar enlace', copyTest: 'Copiar enlace de prueba (solo docente)', copied: 'Copiado', error: 'Error',
     copyAll: 'Copiar todos (alumno + enlace)', general: 'Enlace para toda la clase',
     badLink: 'El enlace no es válido. Debe ser el de responder (docs.google.com/forms/…/viewform), no el de edición ni forms.gle.',
     badRange: 'La fecha límite debe ser posterior al inicio.', past: 'La fecha límite ya pasó.',
@@ -211,6 +212,7 @@ const TXT = {
     finalizado: 'Examen finalizado. Ya puedes cerrar esta pestaña.',
     badForm: 'Enlace no válido: falta un formulario de Google correcto.',
     protTxt: 'Se bloquea seleccionar, copiar y hacer capturas de pantalla.',
+    graciaTxt: 'Durante los primeros 45 segundos puedes aceptar las cookies del formulario sin penalización.',
     comprobando: 'Comprobando la extensión…',
     calExt: 'Este examen requiere la extensión «Temporizador para formularios». Instálala (o pídela a tu docente) y pulsa Reintentar.',
     copiar: 'No se permite copiar ni pegar', comando: 'No se permiten combinaciones de teclas', captura: 'Intento de captura de pantalla'
@@ -227,7 +229,7 @@ const TXT = {
     students: 'One link per student (optional)',
     listHint: 'Leave empty to create a single link for the whole class. If you type names (one per line), a different link is created for each student, with their name in the exam’s top bar.',
     note: 'Important: the form must not require sign-in (Settings → Responses: do not collect emails or limit to 1 response; Publish → Responders: “Anyone with the link”) and cannot have file uploads. Without the extension you cannot block copying, selecting or screenshots, nor submit automatically.',
-    go: 'Generate link', copy: 'Copy', copyLink: 'Copy link', copied: 'Copied', error: 'Error',
+    go: 'Generate link', copy: 'Copy', copyLink: 'Copy link', copyTest: 'Copy test link (teacher only)', copied: 'Copied', error: 'Error',
     copyAll: 'Copy all (student + link)', general: 'Link for the whole class',
     badLink: 'The link is not valid. It must be the response link (docs.google.com/forms/…/viewform), not the edit link or forms.gle.',
     badRange: 'The deadline must be after the start.', past: 'The deadline has already passed.',
@@ -253,6 +255,7 @@ const TXT = {
     finalizado: 'Exam finished. You can close this tab now.',
     badForm: 'Invalid link: there is no valid Google Form.',
     protTxt: 'Selecting, copying and screenshots are blocked.',
+    graciaTxt: 'During the first 45 seconds you can accept the form’s cookie notice without penalty.',
     comprobando: 'Checking the extension…',
     calExt: 'This exam requires the “Timer for forms” extension. Install it (or ask your teacher for it) and press Try again.',
     copiar: 'Copying and pasting are not allowed', comando: 'Keyboard shortcuts are not allowed', captura: 'Screenshot attempt'
@@ -321,7 +324,9 @@ function generator() {
       const u = document.createElement('div'); u.className = 'url'; u.textContent = url;
       const b = document.createElement('button'); b.className = 'sec'; b.textContent = t.copyLink;
       b.onclick = async () => flash(b, await copy(url), t.copyLink);
-      box.append(u, b); out.appendChild(box); return;
+      const b2 = document.createElement('button'); b2.className = 'sec ghost'; b2.textContent = t.copyTest;
+      b2.onclick = async () => flash(b2, await copy(url + '&reset=1'), t.copyTest);
+      box.append(u, b, b2); out.appendChild(box); return;
     }
     const rows = names.map(n => ({ name: n, url: mk(n) }));
     rows.forEach(r => {
@@ -397,7 +402,8 @@ function exam() {
   $('who').textContent = cfg.alumno;
 
   let end = num(ls.get(KE)), infr = num(ls.get(KI));
-  let started = false, finished = false, ready = false, lastInf = 0;
+  const GRACIA = 45000; // ms sense penalització al començar (cookies, diàlegs, etc.)
+  let started = false, finished = false, ready = false, lastInf = 0, graceUntil = 0;
   let tick = null, wait = null, readyTimer = null, frame = null;
 
   function gate() {
@@ -416,6 +422,7 @@ function exam() {
     if (cfg.pantalla) parts.push(L.pantallaTxt);
     if (cfg.prot) parts.push(L.protTxt);
     if (cfg.fallos) parts.push(L.reglaFallos(cfg.fallos));
+    if (cfg.fallos) parts.push(L.graciaTxt);
     showLock(parts.join('\n'), end ? L.continuar : L.comenzar, begin);
   }
 
@@ -452,6 +459,13 @@ function exam() {
       if (end) ls.set(KE, end);
     }
     started = true;
+    if (!graceUntil) {
+      graceUntil = Date.now() + GRACIA;
+      setTimeout(() => {
+        // Si durant la gràcia s'ha perdut la pantalla completa, es demana recuperar-la sense comptar infracció
+        if (!finished && cfg.pantalla && !document.fullscreenElement) showLock(L.salioFull + '. ' + L.seguir, L.continuar, begin);
+      }, GRACIA + 200);
+    }
     lock.style.display = 'none';
     $('done').hidden = false;
     if (end && !tick) { timerEl.style.display = 'block'; tick = setInterval(update, 500); update(); }
@@ -475,8 +489,9 @@ function exam() {
     showLock(msg);
   }
 
-  function salida(motivo) {
+  function salida(motivo, grace) {
     if (!started || finished) return;
+    if (grace && Date.now() < graceUntil) return;
     const now = Date.now();
     if (now - lastInf < 1500) return;
     lastInf = now;
@@ -501,11 +516,11 @@ function exam() {
     }
   });
 
-  document.addEventListener('fullscreenchange', () => { if (cfg.pantalla && !document.fullscreenElement) salida(L.salioFull); });
+  document.addEventListener('fullscreenchange', () => { if (cfg.pantalla && !document.fullscreenElement) salida(L.salioFull, true); });
   if (cfg.fallos > 0) {
-    document.addEventListener('visibilitychange', () => { if (document.hidden) salida(L.salioTab); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) salida(L.salioTab, true); });
     // Si el focus passa al formulari (iframe) la finestra continua tenint el focus
-    window.addEventListener('blur', () => setTimeout(() => { if (!document.hasFocus()) salida(L.salioFoco); }, 120));
+    window.addEventListener('blur', () => setTimeout(() => { if (!document.hasFocus()) salida(L.salioFoco, true); }, 1500));
   }
   if (cfg.prot) {
     // Atajos de captura cuando el foco está en la página que envuelve el formulario
