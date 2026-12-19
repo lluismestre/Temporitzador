@@ -90,12 +90,7 @@ body.exam{overflow:hidden;background:#202124}
       </details>
     </section>
     <section class="card">
-      <div class="ct"><span class="num">3</span><span data-i18n="tabTitle"></span></div>
-      <label class="sw"><input id="tab" type="checkbox"><span class="slider"></span><span data-i18n="tab"></span></label>
-      <small data-i18n="tabHint"></small>
-    </section>
-    <section class="card">
-      <label for="host" class="ct"><span class="num">4</span><span data-i18n="host"></span></label>
+      <label for="host" class="ct"><span class="num">3</span><span data-i18n="host"></span></label>
       <input id="host" type="url" placeholder="https://elteuusuari.github.io/examen/">
       <small data-i18n="hostHint"></small>
     </section>
@@ -123,14 +118,14 @@ const defLang = LANGS.includes(nav) ? nav : 'ca';
 const TXT = {
   ca: {
     gtitle: 'Temporitzador per a formularis', gsub: 'Crea un enllaç per al teu formulari. Qualsevol persona l’obre, sense instal·lar res.',
-    hostWarn: 'Has obert aquest fitxer des del teu ordinador. Perquè l’enllaç funcioni per a altres persones, aquest fitxer s’ha de publicar a internet (per exemple amb GitHub Pages). Escriu al pas 4 l’adreça on l’has publicat.',
+    hostWarn: 'Has obert aquest fitxer des del teu ordinador. Perquè l’enllaç funcioni per a altres persones, aquest fitxer s’ha de publicar a internet (per exemple amb GitHub Pages). Escriu al pas 3 l’adreça on l’has publicat.',
     base: 'Enganxa l’enllaç del teu formulari', baseHint: 'A Google Forms: botó Envia → icona de l’enllaç. Ha d’acabar en /viewform.',
     rules: 'Temps', min: 'Minuts', dates: 'Data d’inici i data límit (opcional)', inicio: 'Inici', fin: 'Data límit',
     host: 'Adreça d’aquesta pàgina a internet', hostHint: 'És l’adreça on has publicat aquest fitxer, per exemple https://elteuusuari.github.io/examen/',
     go: 'Crear enllaç', copyLink: 'Copiar enllaç', open: 'Provar', copied: 'Copiat', error: 'Error',
     note: 'Els alumnes han d’iniciar sessió a Google amb el compte del centre (accounts.google.com) abans d’obrir l’enllaç. Si veuen un quadre gris en lloc del formulari, han d’iniciar sessió i recarregar la pàgina.',
     badLink: 'L’enllaç del formulari no és vàlid. Ha de ser el de respondre (…/viewform), no el d’edició ni forms.gle.',
-    badHost: 'Escriu al pas 4 l’adreça completa on has publicat aquesta pàgina (comença per https://).',
+    badHost: 'Escriu al pas 3 l’adreça completa on has publicat aquesta pàgina (comença per https://).',
     badRange: 'La data límit ha de ser posterior a l’inici.', past: 'La data límit ja ha passat.',
     loc: 'ca-ES',
     plazo: d => 'El termini va acabar el ' + d + '.',
@@ -157,14 +152,14 @@ const TXT = {
   },
   es: {
     gtitle: 'Temporizador para formularios', gsub: 'Crea un enlace para tu formulario. Cualquiera lo abre, sin instalar nada.',
-    hostWarn: 'Has abierto este archivo desde tu ordenador. Para que el enlace funcione para otras personas, este archivo debe publicarse en internet (por ejemplo con GitHub Pages). Escribe en el paso 4 la dirección donde lo has publicado.',
+    hostWarn: 'Has abierto este archivo desde tu ordenador. Para que el enlace funcione para otras personas, este archivo debe publicarse en internet (por ejemplo con GitHub Pages). Escribe en el paso 3 la dirección donde lo has publicado.',
     base: 'Pega el enlace de tu formulario', baseHint: 'En Google Forms: botón Enviar → icono del enlace. Debe acabar en /viewform.',
     rules: 'Tiempo', min: 'Minutos', dates: 'Fecha de inicio y fecha límite (opcional)', inicio: 'Inicio', fin: 'Fecha límite',
     host: 'Dirección de esta página en internet', hostHint: 'Es la dirección donde has publicado este archivo, por ejemplo https://tuusuario.github.io/examen/',
     go: 'Crear enlace', copyLink: 'Copiar enlace', open: 'Probar', copied: 'Copiado', error: 'Error',
     note: 'Los alumnos deben iniciar sesión en Google con la cuenta del centro (accounts.google.com) antes de abrir el enlace. Si ven un cuadro gris en lugar del formulario, deben iniciar sesión y recargar la página.',
     badLink: 'El enlace del formulario no es válido. Debe ser el de responder (…/viewform), no el de edición ni forms.gle.',
-    badHost: 'Escribe en el paso 4 la dirección completa donde has publicado esta página (empieza por https://).',
+    badHost: 'Escribe en el paso 3 la dirección completa donde has publicado esta página (empieza por https://).',
     badRange: 'La fecha límite debe ser posterior al inicio.', past: 'La fecha límite ya pasó.',
     loc: 'es-ES',
     plazo: d => 'El plazo terminó el ' + d + '.',
@@ -198,7 +193,7 @@ const TXT = {
     go: 'Create link', copyLink: 'Copy link', open: 'Test', copied: 'Copied', error: 'Error',
     note: 'Students must sign in to Google with their school account (accounts.google.com) before opening the link. If they see a grey box instead of the form, they must sign in and reload the page.',
     badLink: 'The form link is not valid. It must be the response link (…/viewform), not the edit link or forms.gle.',
-    badHost: 'Type in step 4 the full address where you published this page (starts with https://).',
+    badHost: 'Type in step 3 the full address where you published this page (starts with https://).',
     badRange: 'The deadline must be after the start.', past: 'The deadline has already passed.',
     loc: 'en-GB',
     plazo: d => 'The deadline passed on ' + d + '.',
@@ -275,7 +270,6 @@ function generator() {
     if (fin) root.searchParams.set('fin', fin);
     root.searchParams.set('lang', $('lang').value);
     if (num($('intentos').value) > 0) root.searchParams.set('n', num($('intentos').value));
-    if ($('tab').checked) root.searchParams.set('m', 'tab');
     const url = root.toString();
 
     const box = document.createElement('div'); box.className = 'linkbox';
@@ -343,7 +337,7 @@ function exam() {
   } catch (e) { card(L.badForm); return; }
 
   const min = num(P.get('min')), inicio = num(P.get('inicio')), fin = num(P.get('fin'));
-  const maxInt = num(P.get('n')), tabMode = P.get('m') === 'tab';
+  const maxInt = num(P.get('n'));
   const PRE = 'ft-web:' + fRaw;
   const KE = PRE + ':end', KN = PRE + ':name';
   const attKey = n => PRE + ':att:' + n.trim().toLowerCase().replace(/\s+/g, ' ');
@@ -352,12 +346,11 @@ function exam() {
   if (num(ls.get(KE)) && Date.now() >= num(ls.get(KE))) { ls.del(KE); ls.del(KN); }
   let end = num(ls.get(KE)), name = ls.get(KN) || '';
   let tick = null, wait = null, frame = null, finished = false;
-  let formWin = null, pip = null, pipT = null, pipN = null, pipTick = null;
 
   function marca() {
     const wm = $('wm'); wm.style.backgroundImage = '';
     $('who').textContent = name;
-    if (!name || tabMode) return;
+    if (!name) return;
     const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const hora = new Date().toLocaleString(L.loc, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="460" height="300"><text x="230" y="150" text-anchor="middle" transform="rotate(-25 230 150)" font-family="sans-serif" font-size="15" fill="rgba(128,128,128,0.12)">' + esc(name + ' · ' + hora) + '</text></svg>';
@@ -373,8 +366,8 @@ function exam() {
     if (min) parts.push(L.tienes(min));
     if (maxInt) parts.push(L.intentosTxt(maxInt));
     if (fin) parts.push(L.cierra(fecha(fin)));
-    if (!tabMode) parts.push(L.previo);
-    card(parts.join('\n'), end ? L.continuar : L.comenzar, begin, !name, tabMode ? null : { text: L.signin, href: 'https://accounts.google.com' });
+    parts.push(L.previo);
+    card(parts.join('\n'), end ? L.continuar : L.comenzar, begin, !name, { text: L.signin, href: 'https://accounts.google.com' });
   }
 
   function begin() {
@@ -391,53 +384,11 @@ function exam() {
     lock.style.display = 'none';
     $('done').hidden = false;
     if (end && !tick) { timerEl.style.display = 'block'; tick = setInterval(update, 500); }
-    if (tabMode) {
-      // Formularios con inicio de sesión: se abren en su propia pestaña y el reloj flota encima
-      const opened = abrirForm();
-      panelTab(opened ? '' : L.popupBlocked);
-      abrirPip();
-    } else {
-      frame = document.createElement('iframe');
-      frame.id = 'frm'; frame.title = 'Formulari'; frame.src = formUrl.toString();
-      $('ex').insertBefore(frame, $('wm'));
-      $('help').hidden = false;
-    }
+    frame = document.createElement('iframe');
+    frame.id = 'frm'; frame.title = 'Formulari'; frame.src = formUrl.toString();
+    $('ex').insertBefore(frame, $('wm'));
+    $('help').hidden = false;
     update();
-  }
-
-  function abrirForm() {
-    if (formWin && !formWin.closed) { try { formWin.focus(); } catch (e) {} return true; }
-    try { formWin = window.open(tabUrl.toString(), '_blank'); } catch (e) { formWin = null; }
-    return !!formWin;
-  }
-
-  async function abrirPip() {
-    if (!('documentPictureInPicture' in window)) {
-      const n = div(L.noPip, 'pnote'); lock.appendChild(n); return false;
-    }
-    try {
-      pip = await window.documentPictureInPicture.requestWindow({ width: 250, height: 110 });
-      const d = pip.document;
-      d.body.style.cssText = 'margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#202124;color:#fff;font-family:system-ui,sans-serif';
-      pipT = d.createElement('div'); pipT.style.cssText = 'font:700 40px/1 system-ui,sans-serif'; d.body.appendChild(pipT);
-      pipN = d.createElement('div'); pipN.style.cssText = 'font:12px system-ui,sans-serif;opacity:.7;margin-top:6px'; pipN.textContent = name; d.body.appendChild(pipN);
-      pip.addEventListener('pagehide', () => { clearInterval(pipTick); pip = null; pipT = null; });
-      // El reloj se actualiza desde su propia ventana para que el navegador no lo frene en segundo plano
-      pipTick = pip.setInterval(update, 500);
-      update();
-      return true;
-    } catch (e) { return false; }
-  }
-
-  function panelTab(note) {
-    lock.textContent = '';
-    const big = div('', 'pbig'); big.id = 'pbig'; lock.appendChild(big);
-    lock.appendChild(div(L.tabInfo));
-    if (note) lock.appendChild(div(note, 'pnote'));
-    const row = div('', 'pbtns');
-    row.append(btn(L.openForm, () => { if (abrirForm()) panelTab(''); }), btn(L.pipBtn, () => abrirPip()));
-    lock.appendChild(row);
-    lock.style.display = 'flex';
   }
 
   function update() {
@@ -447,21 +398,14 @@ function exam() {
     timerEl.textContent = t;
     timerEl.classList.toggle('warn', left <= 300000 && left > 60000);
     timerEl.classList.toggle('danger', left <= 60000);
-    const big = $('pbig'); if (big) big.textContent = t;
-    if (pipT) {
-      pipT.textContent = t;
-      pip.document.body.style.background = left <= 60000 ? '#d93025' : left <= 300000 ? '#e37400' : '#202124';
-    }
     if (left === 0) cerrar(L.tiempoFin);
   }
 
   function cerrar(msg) {
     if (finished) return;
-    finished = true; clearInterval(tick); clearInterval(pipTick);
+    finished = true; clearInterval(tick);
     ls.del(KE); ls.del(KN);
     if (frame) { frame.src = 'about:blank'; frame.remove(); frame = null; }
-    try { if (formWin && !formWin.closed) formWin.close(); } catch (e) {}
-    if (pipT) { pipT.textContent = L.timeUpShort; pip.document.body.style.background = '#d93025'; }
     timerEl.style.display = 'none'; $('done').hidden = true; $('help').hidden = true;
     card(msg);
   }
