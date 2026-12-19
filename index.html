@@ -10,58 +10,52 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;padding-top:calc(16px + env(safe-area-inset-top,0px));background:linear-gradient(135deg,#1a73e8,#6f42c1);color:#fff}
-.hd h1{font-size:18px;margin:0}
-.hd p{margin:2px 0 0;font-size:13px;opacity:.9}
+.hd h1{font-size:18px;margin:0}.hd p{margin:2px 0 0;font-size:13px;opacity:.9}
 #lang{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:8px;padding:6px 8px;font:inherit}
 #lang option{color:#1f1f1f}
 main{max-width:560px;margin:0 auto;padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
 .ct{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:8px}
 .num{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--on);display:inline-grid;place-items:center;font-size:12px;font-weight:700}
-input[type=url],input[type=number],input[type=datetime-local],textarea{width:100%;background:var(--field);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit}
-input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
-textarea{min-height:90px;margin-top:8px;resize:vertical}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=url],input[type=text],input[type=number],input[type=datetime-local]{width:100%;background:var(--field);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit}
+input:focus{outline:2px solid var(--accent);outline-offset:-1px}
 .lbl{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
 small{display:block;color:var(--muted);font-size:12px;margin-top:6px}
-details summary{cursor:pointer;list-style:none;font-weight:600;display:flex;align-items:center;gap:8px;margin-top:10px}
-details summary::-webkit-details-marker{display:none}
-details#students summary{margin-top:0}
-details:not(#students) summary::before{content:"▸";color:var(--muted)}
-details[open]:not(#students) summary::before{content:"▾"}
-details:not(#students) .grid2{margin-top:8px}
-.sw{display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer;position:relative}
-.sw input{position:absolute;opacity:0;pointer-events:none}
-.slider{flex:none;width:38px;height:22px;border-radius:11px;background:var(--off);position:relative;transition:background .2s}
-.slider::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
-.sw input:checked+.slider{background:var(--accent)}
-.sw input:checked+.slider::after{transform:translateX(16px)}
-.note{font-size:13px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px}
+details summary{cursor:pointer;font-weight:600;margin-top:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.warnbox{background:#fff4e5;color:#7a4a00;border:1px solid #f0c78a;border-radius:12px;padding:12px;font-size:13px}
+@media (prefers-color-scheme:dark){.warnbox{background:#3a2e17;color:#fdd663;border-color:#6b5420}}
 #go{width:100%;background:linear-gradient(135deg,#1a73e8,#6f42c1);color:#fff;border:0;border-radius:10px;padding:13px;font:600 16px system-ui,sans-serif;cursor:pointer}
 #msg{color:var(--warn)}
-#out{display:flex;flex-direction:column;gap:8px}
-.linkbox,.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:8px}
-.linkbox{flex-direction:column}
-.row{align-items:center}
-.row .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.url{font-size:12px;color:var(--muted);word-break:break-all;max-height:60px;overflow:hidden}
-button.sec{background:var(--accent);color:var(--on);border:0;border-radius:8px;padding:8px 14px;font:600 14px system-ui,sans-serif;cursor:pointer}
-button.ghost{background:var(--field);color:var(--fg);border:1px solid var(--line)}
+.linkbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.url{font-size:12px;color:var(--muted);word-break:break-all;max-height:70px;overflow:hidden}
+.btns{display:flex;gap:8px}
+.btns button,.btns a{flex:1;text-align:center;text-decoration:none;background:var(--accent);color:var(--on);border:0;border-radius:8px;padding:9px 12px;font:600 14px system-ui,sans-serif;cursor:pointer}
+.btns a.ghost{background:var(--field);color:var(--fg);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:12px}
 
-/* Mode examen */
 body.exam{overflow:hidden;background:#202124}
 #ex{position:fixed;inset:0;background:#202124}
 #bar{position:fixed;top:0;left:0;right:0;height:44px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px;background:#2b2e33;color:#fff;font:600 14px system-ui,sans-serif}
 #who{flex:1;text-align:center;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #done{background:#3c4043;color:#fff;border:0;border-radius:8px;padding:6px 10px;font:600 13px system-ui,sans-serif;cursor:pointer}
 #timer{display:none;background:#1a73e8;padding:5px 12px;border-radius:8px;font-size:18px}
-#timer.warn{background:#e37400}
-#timer.danger{background:#d93025}
+#timer.warn{background:#e37400}#timer.danger{background:#d93025}
 #frm{position:fixed;top:44px;left:0;width:100%;height:calc(100% - 44px);border:0;background:#fff}
 #wm{position:fixed;top:44px;left:0;right:0;bottom:0;z-index:6;pointer-events:none;background-repeat:repeat}
 #lock{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;background:#202124;color:#fff;padding:24px;font:18px/1.5 system-ui,sans-serif;white-space:pre-line}
 #lock button{background:#1a73e8;color:#fff;border:0;border-radius:8px;font:600 18px system-ui,sans-serif;padding:14px 28px;cursor:pointer}
 #lock input{width:min(340px,90%);border:0;border-radius:8px;padding:12px;font:16px system-ui,sans-serif}
+.sw{display:flex;align-items:center;gap:10px;padding:4px 0;cursor:pointer;position:relative}
+.sw input{position:absolute;opacity:0;pointer-events:none}
+.slider{flex:none;width:38px;height:22px;border-radius:11px;background:var(--off);position:relative;transition:background .2s}
+.slider::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked+.slider{background:var(--accent)}
+.sw input:checked+.slider::after{transform:translateX(16px)}
+.pbig{font:700 72px/1 system-ui,sans-serif}
+.pbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#lock .pbtns button{font-size:15px;padding:10px 16px}
+#lock .pnote{font-size:14px;opacity:.75;max-width:440px}
 </style>
 </head>
 <body>
@@ -69,13 +63,10 @@ body.exam{overflow:hidden;background:#202124}
 <div id="gen" hidden>
   <header class="hd">
     <div><h1 data-i18n="gtitle"></h1><p data-i18n="gsub"></p></div>
-    <select id="lang" aria-label="Idioma / Language">
-      <option value="ca">Català</option>
-      <option value="es">Español</option>
-      <option value="en">English</option>
-    </select>
+    <select id="lang" aria-label="Idioma / Language"><option value="ca">Català</option><option value="es">Español</option><option value="en">English</option></select>
   </header>
   <main>
+    <div class="warnbox" id="hostWarn" hidden data-i18n="hostWarn"></div>
     <section class="card">
       <label for="base" class="ct"><span class="num">1</span><span data-i18n="base"></span></label>
       <input id="base" type="url" placeholder="https://docs.google.com/forms/d/e/…/viewform">
@@ -85,9 +76,9 @@ body.exam{overflow:hidden;background:#202124}
       <div class="ct"><span class="num">2</span><span data-i18n="rules"></span></div>
       <div class="grid2">
         <div><span class="lbl" data-i18n="min"></span><input id="min" type="number" min="0"></div>
-        <div><span class="lbl" data-i18n="fallos"></span><input id="fallos" type="number" min="0"></div>
+        <div><span class="lbl" data-i18n="intentos"></span><input id="intentos" type="number" min="0" placeholder="∞"></div>
       </div>
-      <small data-i18n="hint"></small>
+      <small data-i18n="intentosHint"></small>
       <details>
         <summary data-i18n="dates"></summary>
         <div class="grid2">
@@ -97,17 +88,14 @@ body.exam{overflow:hidden;background:#202124}
       </details>
     </section>
     <section class="card">
-      <div class="ct"><span class="num">3</span><span data-i18n="protect"></span></div>
-      <label class="sw"><input id="pantalla" type="checkbox" checked><span class="slider"></span><span data-i18n="pantalla"></span></label>
-      <label class="sw"><input id="prot" type="checkbox"><span class="slider"></span><span data-i18n="prot"></span></label>
-      <small data-i18n="protHint"></small>
+      <div class="ct"><span class="num">3</span><span data-i18n="tabTitle"></span></div>
+      <label class="sw"><input id="tab" type="checkbox" checked><span class="slider"></span><span data-i18n="tab"></span></label>
+      <small data-i18n="tabHint"></small>
     </section>
     <section class="card">
-      <details id="students">
-        <summary><span class="num">4</span><span data-i18n="students"></span></summary>
-        <small data-i18n="listHint"></small>
-        <textarea id="list"></textarea>
-      </details>
+      <label for="host" class="ct"><span class="num">4</span><span data-i18n="host"></span></label>
+      <input id="host" type="url" placeholder="https://elteuusuari.github.io/examen/">
+      <small data-i18n="hostHint"></small>
     </section>
     <button id="go" data-i18n="go"></button>
     <div id="msg"></div>
@@ -132,133 +120,97 @@ const defLang = LANGS.includes(nav) ? nav : 'ca';
 
 const TXT = {
   ca: {
-    gtitle: 'Temporitzador per a formularis',
-    gsub: 'Versió web: no cal instal·lar res. Qualsevol persona amb l’enllaç pot fer l’examen.',
-    base: 'Enganxa l’enllaç del teu formulari',
-    baseHint: 'A Google Forms: botó Envia → icona de l’enllaç. Ha d’acabar en /viewform.',
-    rules: 'Condicions', min: 'Minuts', fallos: 'Infraccions permeses',
-    hint: 'Amb 1 infracció permesa, l’examen es tanca a la primera. Buit o 0 = sense aquest control.',
-    dates: 'Data d’inici i data límit (opcional)', inicio: 'Inici', fin: 'Data límit',
-    protect: 'Proteccions', pantalla: 'Pantalla completa obligatòria', prot: 'Bloquejar seleccionar, copiar i captures de pantalla (Windows i Mac)', protHint: 'Requereix que l’alumne tingui l’extensió instal·lada: sense ella no podrà fer l’examen. Si no l’actives, qualsevol persona pot fer-lo sense instal·lar res.',
-    students: 'Un enllaç per alumne (opcional)',
-    listHint: 'Deixa-ho buit per crear un únic enllaç per a tota la classe. Si escrius els noms (un per línia), es crea un enllaç diferent per a cada alumne, amb el seu nom a la barra superior de l’examen.',
-    note: 'Important: el formulari ha de tenir desactivat l’inici de sessió obligatori (Configuració → Respostes: no recollir correus ni limitar a 1 resposta; Publicar → Respondents: «Qualsevol persona amb l’enllaç») i no pot tenir pujada de fitxers. Sense l’extensió no es pot bloquejar copiar, seleccionar ni fer captures, ni enviar automàticament.',
-    go: 'Generar enllaç', copy: 'Copiar', copyLink: 'Copiar enllaç', copyTest: 'Copiar enllaç de prova (només professorat)', copied: 'Copiat', error: 'Error',
-    copyAll: 'Copiar tots (alumne + enllaç)', general: 'Enllaç per a tota la classe',
-    badLink: 'L’enllaç no és vàlid. Ha de ser el de respondre (docs.google.com/forms/…/viewform), no el d’edició ni forms.gle.',
+    gtitle: 'Temporitzador per a formularis', gsub: 'Crea un enllaç per al teu formulari. Qualsevol persona l’obre, sense instal·lar res.',
+    hostWarn: 'Has obert aquest fitxer des del teu ordinador. Perquè l’enllaç funcioni per a altres persones, aquest fitxer s’ha de publicar a internet (per exemple amb GitHub Pages). Escriu al pas 4 l’adreça on l’has publicat.',
+    base: 'Enganxa l’enllaç del teu formulari', baseHint: 'A Google Forms: botó Envia → icona de l’enllaç. Ha d’acabar en /viewform.',
+    rules: 'Temps', min: 'Minuts', dates: 'Data d’inici i data límit (opcional)', inicio: 'Inici', fin: 'Data límit',
+    host: 'Adreça d’aquesta pàgina a internet', hostHint: 'És l’adreça on has publicat aquest fitxer, per exemple https://elteuusuari.github.io/examen/',
+    go: 'Crear enllaç', copyLink: 'Copiar enllaç', open: 'Provar', copied: 'Copiat', error: 'Error',
+    note: 'Si el formulari demana inici de sessió, deixa activada l’opció del pas 3. Si és obert (sense «Requereix inici de sessió» ni pujada de fitxers), desactiva-la perquè es vegi dins d’aquesta pàgina.',
+    badLink: 'L’enllaç del formulari no és vàlid. Ha de ser el de respondre (…/viewform), no el d’edició ni forms.gle.',
+    badHost: 'Escriu al pas 4 l’adreça completa on has publicat aquesta pàgina (comença per https://).',
     badRange: 'La data límit ha de ser posterior a l’inici.', past: 'La data límit ja ha passat.',
     loc: 'ca-ES',
     plazo: d => 'El termini va acabar el ' + d + '.',
     abre: (d, f) => 'Aquest examen s’obre el ' + d + '.\nFalta ' + f,
-    yaTermino: 'El teu temps ja ha acabat.',
-    tienes: n => 'Tens ' + n + ' minuts.',
-    cierra: d => 'Tanca el ' + d + '.',
-    pantallaTxt: 'Es fa en pantalla completa.',
-    reglaFallos: n => 'Sortir de la pantalla completa o canviar de pestanya és una infracció (' + n + ' = examen tancat).',
-    nombrePh: 'Nom i cognoms',
-    comenzar: 'Començar', continuar: 'Continuar', reintentar: 'Tornar-ho a provar',
-    noFull: 'No s’ha pogut activar la pantalla completa. Torna-ho a provar.',
+    tienes: n => 'Tens ' + n + ' minuts.', cierra: d => 'Tanca el ' + d + '.',
+    nombrePh: 'Nom i cognoms', comenzar: 'Començar',
     tiempoFin: 'El temps ha acabat i el formulari s’ha tancat. Si no havies enviat les respostes, avisa el professorat.',
-    salioFull: 'Has sortit de la pantalla completa', salioTab: 'Has canviat de pestanya o de finestra',
-    salioFoco: 'La finestra ha perdut el focus',
-    infr: (i, n) => 'Infracció ' + i + ' de ' + n + '.',
-    seguir: 'Prem Continuar per seguir.',
-    demasiadas: 'Massa infraccions. L’examen s’ha tancat; avisa el professorat.',
-    hecho: 'Ja he enviat',
-    confirmHecho: 'Prem-ho només després d’haver enviat el formulari. Vols finalitzar l’examen?',
-    finalizado: 'Examen finalitzat. Ja pots tancar aquesta pestanya.',
-    badForm: 'Enllaç no vàlid: no hi ha un formulari de Google correcte.',
-    protTxt: 'Es bloqueja seleccionar, copiar i fer captures de pantalla.',
-    graciaTxt: 'Durant els primers 45 segons pots acceptar les cookies del formulari sense penalització.',
-    comprobando: 'Comprovant l’extensió…',
-    calExt: 'Aquest examen requereix l’extensió «Temporitzador per a formularis». Instal·la-la (o demana-la al professorat) i prem Tornar-ho a provar.',
-    copiar: 'No es permet copiar ni enganxar', comando: 'No es permeten combinacions de tecles', captura: 'Intent de captura de pantalla'
+    hecho: 'Ja he enviat', confirmHecho: 'Prem-ho només després d’haver enviat el formulari. Vols finalitzar?',
+    finalizado: 'Finalitzat. Ja pots tancar aquesta pestanya.', badForm: 'Enllaç no vàlid: no hi ha un formulari de Google correcte.',
+    tabTitle: 'Tipus de formulari', intentos: 'Intents permesos',
+    intentosHint: 'Buit o 0 = sense límit. Es compta per nom en aquest navegador. Per a un únic intent robust, activa «Limitar a 1 resposta» al formulari.',
+    tab: 'El formulari demana iniciar sessió (compte del centre)',
+    tabHint: 'Activa-ho per a formularis del centre o que demanin compte de Google: s’obrirà en una pestanya nova i el rellotge flotant es veurà a sobre (Chrome o Edge d’ordinador). Desactiva-ho si el formulari és obert: es veurà dins d’aquesta pàgina.',
+    continuar: 'Continuar', intentosTxt: n => 'Intents permesos: ' + n + '.',
+    sinIntentos: n => 'Has esgotat els ' + n + ' intents permesos.',
+    tabInfo: 'Respon el formulari a l’altra pestanya. Aquesta pàgina porta el compte enrere.',
+    popupBlocked: 'El navegador ha bloquejat la pestanya del formulari. Prem «Obrir el formulari».',
+    openForm: 'Obrir el formulari', pipBtn: 'Rellotge flotant',
+    noPip: 'El rellotge flotant només funciona a Chrome o Edge d’ordinador; en altres navegadors, mira el temps en aquesta pestanya.',
+    timeUpShort: 'Temps esgotat'
   },
   es: {
-    gtitle: 'Temporizador para formularios',
-    gsub: 'Versión web: no hace falta instalar nada. Cualquiera con el enlace puede hacer el examen.',
-    base: 'Pega el enlace de tu formulario',
-    baseHint: 'En Google Forms: botón Enviar → icono del enlace. Debe acabar en /viewform.',
-    rules: 'Condiciones', min: 'Minutos', fallos: 'Fallos permitidos',
-    hint: 'Con 1 fallo permitido, el examen se cierra al primero. Vacío o 0 = sin ese control.',
-    dates: 'Fecha de inicio y fecha límite (opcional)', inicio: 'Inicio', fin: 'Fecha límite',
-    protect: 'Protecciones', pantalla: 'Pantalla completa obligatoria', prot: 'Bloquear seleccionar, copiar y capturas de pantalla (Windows y Mac)', protHint: 'Requiere que el alumno tenga la extensión instalada: sin ella no podrá hacer el examen. Si no lo activas, cualquiera puede hacerlo sin instalar nada.',
-    students: 'Un enlace por alumno (opcional)',
-    listHint: 'Déjalo vacío para crear un único enlace para toda la clase. Si escribes los nombres (uno por línea), se crea un enlace distinto para cada alumno, con su nombre en la barra superior del examen.',
-    note: 'Importante: el formulario debe tener desactivado el inicio de sesión obligatorio (Configuración → Respuestas: no recopilar correos ni limitar a 1 respuesta; Publicar → Respondedores: «Cualquier persona con el enlace») y no puede tener subida de archivos. Sin la extensión no se puede bloquear copiar, seleccionar ni hacer capturas, ni enviar automáticamente.',
-    go: 'Generar enlace', copy: 'Copiar', copyLink: 'Copiar enlace', copyTest: 'Copiar enlace de prueba (solo docente)', copied: 'Copiado', error: 'Error',
-    copyAll: 'Copiar todos (alumno + enlace)', general: 'Enlace para toda la clase',
-    badLink: 'El enlace no es válido. Debe ser el de responder (docs.google.com/forms/…/viewform), no el de edición ni forms.gle.',
+    gtitle: 'Temporizador para formularios', gsub: 'Crea un enlace para tu formulario. Cualquiera lo abre, sin instalar nada.',
+    hostWarn: 'Has abierto este archivo desde tu ordenador. Para que el enlace funcione para otras personas, este archivo debe publicarse en internet (por ejemplo con GitHub Pages). Escribe en el paso 4 la dirección donde lo has publicado.',
+    base: 'Pega el enlace de tu formulario', baseHint: 'En Google Forms: botón Enviar → icono del enlace. Debe acabar en /viewform.',
+    rules: 'Tiempo', min: 'Minutos', dates: 'Fecha de inicio y fecha límite (opcional)', inicio: 'Inicio', fin: 'Fecha límite',
+    host: 'Dirección de esta página en internet', hostHint: 'Es la dirección donde has publicado este archivo, por ejemplo https://tuusuario.github.io/examen/',
+    go: 'Crear enlace', copyLink: 'Copiar enlace', open: 'Probar', copied: 'Copiado', error: 'Error',
+    note: 'Si el formulario pide inicio de sesión, deja activada la opción del paso 3. Si es abierto (sin «Requiere iniciar sesión» ni subida de archivos), desactívala para que se vea dentro de esta página.',
+    badLink: 'El enlace del formulario no es válido. Debe ser el de responder (…/viewform), no el de edición ni forms.gle.',
+    badHost: 'Escribe en el paso 4 la dirección completa donde has publicado esta página (empieza por https://).',
     badRange: 'La fecha límite debe ser posterior al inicio.', past: 'La fecha límite ya pasó.',
     loc: 'es-ES',
     plazo: d => 'El plazo terminó el ' + d + '.',
     abre: (d, f) => 'Este examen abre el ' + d + '.\nFalta ' + f,
-    yaTermino: 'Tu tiempo ya terminó.',
-    tienes: n => 'Tienes ' + n + ' minutos.',
-    cierra: d => 'Cierra el ' + d + '.',
-    pantallaTxt: 'Se realiza en pantalla completa.',
-    reglaFallos: n => 'Salir de la pantalla completa o cambiar de pestaña es un fallo (' + n + ' = examen cerrado).',
-    nombrePh: 'Nombre y apellidos',
-    comenzar: 'Comenzar', continuar: 'Continuar', reintentar: 'Reintentar',
-    noFull: 'No se pudo activar la pantalla completa. Inténtalo de nuevo.',
+    tienes: n => 'Tienes ' + n + ' minutos.', cierra: d => 'Cierra el ' + d + '.',
+    nombrePh: 'Nombre y apellidos', comenzar: 'Comenzar',
     tiempoFin: 'El tiempo terminó y el formulario se cerró. Si no habías enviado las respuestas, avisa a tu docente.',
-    salioFull: 'Saliste de la pantalla completa', salioTab: 'Cambiaste de pestaña o ventana',
-    salioFoco: 'La ventana perdió el foco',
-    infr: (i, n) => 'Fallo ' + i + ' de ' + n + '.',
-    seguir: 'Pulsa Continuar para seguir.',
-    demasiadas: 'Demasiados fallos. El examen se cerró; avisa a tu docente.',
-    hecho: 'Ya he enviado',
-    confirmHecho: 'Púlsalo solo después de haber enviado el formulario. ¿Quieres finalizar el examen?',
-    finalizado: 'Examen finalizado. Ya puedes cerrar esta pestaña.',
-    badForm: 'Enlace no válido: falta un formulario de Google correcto.',
-    protTxt: 'Se bloquea seleccionar, copiar y hacer capturas de pantalla.',
-    graciaTxt: 'Durante los primeros 45 segundos puedes aceptar las cookies del formulario sin penalización.',
-    comprobando: 'Comprobando la extensión…',
-    calExt: 'Este examen requiere la extensión «Temporizador para formularios». Instálala (o pídela a tu docente) y pulsa Reintentar.',
-    copiar: 'No se permite copiar ni pegar', comando: 'No se permiten combinaciones de teclas', captura: 'Intento de captura de pantalla'
+    hecho: 'Ya he enviado', confirmHecho: 'Púlsalo solo después de haber enviado el formulario. ¿Quieres finalizar?',
+    finalizado: 'Finalizado. Ya puedes cerrar esta pestaña.', badForm: 'Enlace no válido: falta un formulario de Google correcto.',
+    tabTitle: 'Tipo de formulario', intentos: 'Intentos permitidos',
+    intentosHint: 'Vacío o 0 = sin límite. Se cuenta por nombre en este navegador. Para un único intento robusto, activa «Limitar a 1 respuesta» en el formulario.',
+    tab: 'El formulario pide iniciar sesión (cuenta del centro)',
+    tabHint: 'Actívalo para formularios del centro o que pidan cuenta de Google: se abrirá en una pestaña nueva y el reloj flotante se verá encima (Chrome o Edge de ordenador). Desactívalo si el formulario es abierto: se verá dentro de esta página.',
+    continuar: 'Continuar', intentosTxt: n => 'Intentos permitidos: ' + n + '.',
+    sinIntentos: n => 'Has agotado los ' + n + ' intentos permitidos.',
+    tabInfo: 'Responde el formulario en la otra pestaña. Esta página lleva la cuenta atrás.',
+    popupBlocked: 'El navegador ha bloqueado la pestaña del formulario. Pulsa «Abrir el formulario».',
+    openForm: 'Abrir el formulario', pipBtn: 'Reloj flotante',
+    noPip: 'El reloj flotante solo funciona en Chrome o Edge de ordenador; en otros navegadores, mira el tiempo en esta pestaña.',
+    timeUpShort: 'Tiempo agotado'
   },
   en: {
-    gtitle: 'Timer for forms',
-    gsub: 'Web version: nothing to install. Anyone with the link can take the exam.',
-    base: 'Paste your form link',
-    baseHint: 'In Google Forms: Send button → link icon. It must end in /viewform.',
-    rules: 'Rules', min: 'Minutes', fallos: 'Violations allowed',
-    hint: 'With 1 violation allowed, the exam closes on the first one. Empty or 0 = no limit.',
-    dates: 'Start date and deadline (optional)', inicio: 'Start', fin: 'Deadline',
-    protect: 'Protections', pantalla: 'Full screen required', prot: 'Block selecting, copying and screenshots (Windows and Mac)', protHint: 'Requires the student to have the extension installed: without it they cannot take the exam. If you leave it off, anyone can take it without installing anything.',
-    students: 'One link per student (optional)',
-    listHint: 'Leave empty to create a single link for the whole class. If you type names (one per line), a different link is created for each student, with their name in the exam’s top bar.',
-    note: 'Important: the form must not require sign-in (Settings → Responses: do not collect emails or limit to 1 response; Publish → Responders: “Anyone with the link”) and cannot have file uploads. Without the extension you cannot block copying, selecting or screenshots, nor submit automatically.',
-    go: 'Generate link', copy: 'Copy', copyLink: 'Copy link', copyTest: 'Copy test link (teacher only)', copied: 'Copied', error: 'Error',
-    copyAll: 'Copy all (student + link)', general: 'Link for the whole class',
-    badLink: 'The link is not valid. It must be the response link (docs.google.com/forms/…/viewform), not the edit link or forms.gle.',
+    gtitle: 'Timer for forms', gsub: 'Create a link for your form. Anyone can open it, nothing to install.',
+    hostWarn: 'You opened this file from your computer. For the link to work for other people, this file must be published online (for example with GitHub Pages). Type the address where you published it in step 3.',
+    base: 'Paste your form link', baseHint: 'In Google Forms: Send button → link icon. It must end in /viewform.',
+    rules: 'Time', min: 'Minutes', dates: 'Start date and deadline (optional)', inicio: 'Start', fin: 'Deadline',
+    host: 'Online address of this page', hostHint: 'The address where you published this file, for example https://yourname.github.io/exam/',
+    go: 'Create link', copyLink: 'Copy link', open: 'Test', copied: 'Copied', error: 'Error',
+    note: 'If the form requires sign-in, leave the step 3 option on. If it is open (no “Requires sign in” and no file uploads), turn it off so it shows inside this page.',
+    badLink: 'The form link is not valid. It must be the response link (…/viewform), not the edit link or forms.gle.',
+    badHost: 'Type in step 4 the full address where you published this page (starts with https://).',
     badRange: 'The deadline must be after the start.', past: 'The deadline has already passed.',
     loc: 'en-GB',
     plazo: d => 'The deadline passed on ' + d + '.',
     abre: (d, f) => 'This exam opens on ' + d + '.\nTime left: ' + f,
-    yaTermino: 'Your time is already over.',
-    tienes: n => 'You have ' + n + ' minutes.',
-    cierra: d => 'Closes on ' + d + '.',
-    pantallaTxt: 'This is taken in full screen.',
-    reglaFallos: n => 'Leaving full screen or switching tabs counts as a violation (' + n + ' = exam closed).',
-    nombrePh: 'Full name',
-    comenzar: 'Start', continuar: 'Continue', reintentar: 'Try again',
-    noFull: 'Full screen could not be enabled. Please try again.',
+    tienes: n => 'You have ' + n + ' minutes.', cierra: d => 'Closes on ' + d + '.',
+    nombrePh: 'Full name', comenzar: 'Start',
     tiempoFin: 'Time is up and the form has been closed. If you had not submitted your answers, tell your teacher.',
-    salioFull: 'You left full screen', salioTab: 'You switched tab or window',
-    salioFoco: 'The window lost focus',
-    infr: (i, n) => 'Violation ' + i + ' of ' + n + '.',
-    seguir: 'Press Continue to resume.',
-    demasiadas: 'Too many violations. The exam has been closed; tell your teacher.',
-    hecho: 'I have submitted',
-    confirmHecho: 'Press this only after submitting the form. Do you want to finish the exam?',
-    finalizado: 'Exam finished. You can close this tab now.',
-    badForm: 'Invalid link: there is no valid Google Form.',
-    protTxt: 'Selecting, copying and screenshots are blocked.',
-    graciaTxt: 'During the first 45 seconds you can accept the form’s cookie notice without penalty.',
-    comprobando: 'Checking the extension…',
-    calExt: 'This exam requires the “Timer for forms” extension. Install it (or ask your teacher for it) and press Try again.',
-    copiar: 'Copying and pasting are not allowed', comando: 'Keyboard shortcuts are not allowed', captura: 'Screenshot attempt'
+    hecho: 'I have submitted', confirmHecho: 'Press this only after submitting the form. Do you want to finish?',
+    finalizado: 'Finished. You can close this tab now.', badForm: 'Invalid link: there is no valid Google Form.',
+    tabTitle: 'Form type', intentos: 'Attempts allowed',
+    intentosHint: 'Empty or 0 = unlimited. Counted by name in this browser. For a robust single attempt, turn on “Limit to 1 response” in the form.',
+    tab: 'The form requires sign-in (school account)',
+    tabHint: 'Turn it on for school forms or forms that ask for a Google account: it opens in a new tab and a floating clock stays on top (desktop Chrome or Edge). Turn it off if the form is open: it shows inside this page.',
+    continuar: 'Continue', intentosTxt: n => 'Attempts allowed: ' + n + '.',
+    sinIntentos: n => 'You have used all ' + n + ' allowed attempts.',
+    tabInfo: 'Answer the form in the other tab. This page keeps the countdown.',
+    popupBlocked: 'The browser blocked the form tab. Press “Open the form”.',
+    openForm: 'Open the form', pipBtn: 'Floating clock',
+    noPip: 'The floating clock only works in desktop Chrome or Edge; in other browsers, check the time in this tab.',
+    timeUpShort: 'Time is up'
   }
 };
 
@@ -272,7 +224,9 @@ function generator() {
     document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = T()[el.dataset.i18n]; });
   };
   apply(); $('lang').onchange = apply;
-  $('min').value = 30; $('fallos').value = 3;
+  $('min').value = 30;
+  if (/^https?:$/.test(location.protocol)) $('host').value = location.href.split(/[?#]/)[0];
+  else $('hostWarn').hidden = false;
 
   async function copy(text) {
     try { await navigator.clipboard.writeText(text); return true; }
@@ -282,65 +236,44 @@ function generator() {
       t.remove(); return ok;
     }
   }
-  const flash = (btn, ok, label) => { btn.textContent = ok ? T().copied : T().error; setTimeout(() => { btn.textContent = label; }, 1500); };
 
   $('go').onclick = () => {
     const t = T(), msg = $('msg'), out = $('out');
     msg.textContent = ''; out.textContent = '';
-    let form;
+    let form, root;
     try {
       form = new URL($('base').value.trim());
       if (form.hostname !== 'docs.google.com' || !/\/forms\/.*\/viewform/.test(form.pathname)) throw new Error();
     } catch (e) { msg.textContent = t.badLink; return; }
+    try {
+      root = new URL($('host').value.trim());
+      if (!/^https?:$/.test(root.protocol)) throw new Error();
+    } catch (e) { msg.textContent = t.badHost; return; }
+    root.search = ''; root.hash = '';
+    if (!/\.html?$/.test(root.pathname) && !root.pathname.endsWith('/')) root.pathname += '/';
     form.searchParams.delete('embedded');
 
-    const c = {
-      min: num($('min').value), fallos: num($('fallos').value),
-      inicio: $('inicio').value ? new Date($('inicio').value).getTime() : 0,
-      fin: $('fin').value ? new Date($('fin').value).getTime() : 0
-    };
-    if (c.inicio && c.fin && c.fin <= c.inicio) { msg.textContent = t.badRange; return; }
-    if (c.fin && c.fin <= Date.now()) { msg.textContent = t.past; return; }
+    const inicio = $('inicio').value ? new Date($('inicio').value).getTime() : 0;
+    const fin = $('fin').value ? new Date($('fin').value).getTime() : 0;
+    if (inicio && fin && fin <= inicio) { msg.textContent = t.badRange; return; }
+    if (fin && fin <= Date.now()) { msg.textContent = t.past; return; }
 
-    const root = location.href.split(/[?#]/)[0];
-    const mk = name => {
-      const u = new URL(root);
-      u.searchParams.set('f', form.toString());
-      if (c.min > 0) u.searchParams.set('min', c.min);
-      if (c.fallos > 0) u.searchParams.set('fallos', c.fallos);
-      if (c.inicio) u.searchParams.set('inicio', c.inicio);
-      if (c.fin) u.searchParams.set('fin', c.fin);
-      if (!$('pantalla').checked) u.searchParams.set('pantalla', '0');
-      if ($('prot').checked) u.searchParams.set('prot', '1');
-      u.searchParams.set('lang', $('lang').value);
-      if (name) u.searchParams.set('alumno', name);
-      return u.toString();
-    };
+    root.searchParams.set('f', form.toString());
+    if (num($('min').value) > 0) root.searchParams.set('min', num($('min').value));
+    if (inicio) root.searchParams.set('inicio', inicio);
+    if (fin) root.searchParams.set('fin', fin);
+    root.searchParams.set('lang', $('lang').value);
+    if (num($('intentos').value) > 0) root.searchParams.set('n', num($('intentos').value));
+    if ($('tab').checked) root.searchParams.set('m', 'tab');
+    const url = root.toString();
 
-    const names = $('list').value.split('\n').map(s => s.trim()).filter(Boolean);
-    if (!names.length) {
-      const url = mk('');
-      const box = document.createElement('div'); box.className = 'linkbox';
-      const u = document.createElement('div'); u.className = 'url'; u.textContent = url;
-      const b = document.createElement('button'); b.className = 'sec'; b.textContent = t.copyLink;
-      b.onclick = async () => flash(b, await copy(url), t.copyLink);
-      const b2 = document.createElement('button'); b2.className = 'sec ghost'; b2.textContent = t.copyTest;
-      b2.onclick = async () => flash(b2, await copy(url + '&reset=1'), t.copyTest);
-      box.append(u, b, b2); out.appendChild(box); return;
-    }
-    const rows = names.map(n => ({ name: n, url: mk(n) }));
-    rows.forEach(r => {
-      const row = document.createElement('div'); row.className = 'row';
-      const n = document.createElement('div'); n.className = 'n'; n.textContent = r.name;
-      const b = document.createElement('button'); b.className = 'sec'; b.textContent = t.copy;
-      b.onclick = async () => flash(b, await copy(r.url), t.copy);
-      row.append(n, b); out.appendChild(row);
-    });
-    if (rows.length > 1) {
-      const all = document.createElement('button'); all.className = 'sec ghost'; all.textContent = t.copyAll;
-      all.onclick = async () => flash(all, await copy(rows.map(r => r.name + '\t' + r.url).join('\n')), t.copyAll);
-      out.appendChild(all);
-    }
+    const box = document.createElement('div'); box.className = 'linkbox';
+    const u = document.createElement('div'); u.className = 'url'; u.textContent = url;
+    const btns = document.createElement('div'); btns.className = 'btns';
+    const b = document.createElement('button'); b.textContent = t.copyLink;
+    b.onclick = async () => { b.textContent = (await copy(url)) ? t.copied : t.error; setTimeout(() => { b.textContent = t.copyLink; }, 1500); };
+    const a = document.createElement('a'); a.className = 'ghost'; a.textContent = t.open; a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    btns.append(b, a); box.append(u, btns); out.appendChild(box);
   };
 }
 
@@ -362,176 +295,162 @@ function exam() {
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
     del: k => { try { localStorage.removeItem(k); } catch (e) {} }
   };
+  const div = (txt, cls) => { const e = document.createElement('div'); e.textContent = txt; if (cls) e.className = cls; return e; };
+  const btn = (txt, fn) => { const b = document.createElement('button'); b.textContent = txt; b.onclick = fn; return b; };
 
-  function showLock(msg, btn, fn) {
+  function card(msg, btnText, fn, askName) {
     lock.textContent = '';
-    const d = document.createElement('div'); d.textContent = msg; lock.appendChild(d);
-    if (btn) {
-      const b = document.createElement('button'); b.textContent = btn; b.onclick = fn; lock.appendChild(b);
+    lock.appendChild(div(msg));
+    let inp = null;
+    if (askName) { inp = document.createElement('input'); inp.placeholder = L.nombrePh; inp.maxLength = 60; lock.appendChild(inp); }
+    if (btnText) {
+      lock.appendChild(btn(btnText, () => {
+        if (askName) {
+          const v = inp.value.trim();
+          if (!v) { inp.focus(); return; }
+          name = v; ls.set(KN, v); marca();
+        }
+        fn();
+      }));
     }
     lock.style.display = 'flex';
   }
 
   const fRaw = P.get('f') || '';
-  let formUrl;
+  let formUrl, tabUrl;
   try {
-    formUrl = new URL(fRaw);
-    if (formUrl.hostname !== 'docs.google.com' || !/\/forms\/.*\/viewform/.test(formUrl.pathname)) throw new Error();
+    tabUrl = new URL(fRaw);
+    if (tabUrl.hostname !== 'docs.google.com' || !/\/forms\/.*\/viewform/.test(tabUrl.pathname)) throw new Error();
+    tabUrl.searchParams.delete('embedded');
+    formUrl = new URL(tabUrl.toString());
     formUrl.searchParams.set('embedded', 'true');
-  } catch (e) { showLock(L.badForm); return; }
+  } catch (e) { card(L.badForm); return; }
 
-  const cfg = {
-    min: num(P.get('min')), fallos: num(P.get('fallos')), inicio: num(P.get('inicio')), fin: num(P.get('fin')),
-    pantalla: P.get('pantalla') !== '0', prot: P.get('prot') === '1',
-    alumno: (P.get('alumno') || '').slice(0, 60)
-  };
-  // Protecciones del contenido del formulario: las aplica la extensión dentro del iframe
-  if (cfg.prot) {
-    formUrl.searchParams.set('ft_embed', '1');
-    formUrl.searchParams.set('ft_copia', '1');
-    formUrl.searchParams.set('ft_capt', '1');
-    formUrl.searchParams.set('ft_ia', '0');
-    formUrl.searchParams.set('ft_pantalla', '0');
-    formUrl.searchParams.set('ft_fallos', '0');
-    formUrl.searchParams.set('ft_lang', lang);
+  const min = num(P.get('min')), inicio = num(P.get('inicio')), fin = num(P.get('fin'));
+  const maxInt = num(P.get('n')), tabMode = P.get('m') === 'tab';
+  const PRE = 'ft-web:' + fRaw;
+  const KE = PRE + ':end', KN = PRE + ':name';
+  const attKey = n => PRE + ':att:' + n.trim().toLowerCase().replace(/\s+/g, ' ');
+  if (P.has('reset')) { try { Object.keys(localStorage).filter(k => k.startsWith(PRE + ':')).forEach(k => localStorage.removeItem(k)); } catch (e) {} }
+  // Un intento terminado o caducado no bloquea el enlace: quien lo abra de nuevo empieza de cero
+  if (num(ls.get(KE)) && Date.now() >= num(ls.get(KE))) { ls.del(KE); ls.del(KN); }
+  let end = num(ls.get(KE)), name = ls.get(KN) || '';
+  let tick = null, wait = null, frame = null, finished = false;
+  let formWin = null, pip = null, pipT = null, pipN = null, pipTick = null;
+
+  function marca() {
+    const wm = $('wm'); wm.style.backgroundImage = '';
+    $('who').textContent = name;
+    if (!name || tabMode) return;
+    const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const hora = new Date().toLocaleString(L.loc, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="460" height="300"><text x="230" y="150" text-anchor="middle" transform="rotate(-25 230 150)" font-family="sans-serif" font-size="15" fill="rgba(128,128,128,0.12)">' + esc(name + ' · ' + hora) + '</text></svg>';
+    wm.style.backgroundImage = 'url("data:image/svg+xml;utf8,' + encodeURIComponent(svg) + '")';
   }
-
-  const base = 'ft-web:' + fRaw + '|' + cfg.alumno;
-  const KE = base + ':end', KI = base + ':inf', KD = base + ':done';
-  if (P.has('reset')) [KE, KI, KD].forEach(ls.del);
-  $('who').textContent = cfg.alumno;
-
-  let end = num(ls.get(KE)), infr = num(ls.get(KI));
-  const GRACIA = 45000; // ms sense penalització al començar (cookies, diàlegs, etc.)
-  let started = false, finished = false, ready = false, lastInf = 0, graceUntil = 0;
-  let tick = null, wait = null, readyTimer = null, frame = null;
 
   function gate() {
     clearTimeout(wait);
-    if (ls.get(KD)) return showLock(L.finalizado);
     const now = Date.now();
-    if (cfg.fin && now >= cfg.fin) return showLock(L.plazo(fecha(cfg.fin)));
-    if (cfg.inicio && now < cfg.inicio) {
-      showLock(L.abre(fecha(cfg.inicio), clock(cfg.inicio - now)));
-      wait = setTimeout(gate, 1000); return;
-    }
-    if (end && now >= end) return showLock(L.yaTermino);
+    if (fin && now >= fin) return card(L.plazo(fecha(fin)));
+    if (inicio && now < inicio) { card(L.abre(fecha(inicio), clock(inicio - now))); wait = setTimeout(gate, 1000); return; }
     const parts = [];
-    if (cfg.min) parts.push(L.tienes(cfg.min));
-    if (cfg.fin) parts.push(L.cierra(fecha(cfg.fin)));
-    if (cfg.pantalla) parts.push(L.pantallaTxt);
-    if (cfg.prot) parts.push(L.protTxt);
-    if (cfg.fallos) parts.push(L.reglaFallos(cfg.fallos));
-    if (cfg.fallos) parts.push(L.graciaTxt);
-    showLock(parts.join('\n'), end ? L.continuar : L.comenzar, begin);
+    if (min) parts.push(L.tienes(min));
+    if (maxInt) parts.push(L.intentosTxt(maxInt));
+    if (fin) parts.push(L.cierra(fecha(fin)));
+    card(parts.join('\n'), end ? L.continuar : L.comenzar, begin, !name);
   }
 
   function begin() {
-    const go = () => {
-      if (!frame) {
-        frame = document.createElement('iframe');
-        frame.id = 'frm'; frame.title = 'Formulari'; frame.src = formUrl.toString();
-        $('ex').insertBefore(frame, $('wm'));
-      }
-      if (cfg.prot && !ready) {
-        // El formulario queda tapado hasta que la extensión confirme que está activa
-        showLock(L.comprobando);
-        clearTimeout(readyTimer);
-        readyTimer = setTimeout(() => {
-          if (!ready) showLock(L.calExt, L.reintentar, () => location.reload());
-        }, 8000);
-        return;
-      }
-      startExam();
-    };
-    const rf = document.documentElement.requestFullscreen;
-    if (cfg.pantalla) {
-      if (!rf) { showLock(L.noFull, L.reintentar, begin); return; }
-      Promise.resolve(rf.call(document.documentElement)).then(go).catch(() => showLock(L.noFull, L.reintentar, begin));
-    } else go();
-  }
-
-  function startExam() {
-    if (finished) return;
     if (!end) {
-      end = cfg.min ? Date.now() + cfg.min * 60000 : 0;
-      if (cfg.fin) end = end ? Math.min(end, cfg.fin) : cfg.fin;
+      if (maxInt) {
+        const used = num(ls.get(attKey(name)));
+        if (used >= maxInt) return card(L.sinIntentos(maxInt));
+        ls.set(attKey(name), used + 1);
+      }
+      end = min ? Date.now() + min * 60000 : 0;
+      if (fin) end = end ? Math.min(end, fin) : fin;
       if (end) ls.set(KE, end);
-    }
-    started = true;
-    if (!graceUntil) {
-      graceUntil = Date.now() + GRACIA;
-      setTimeout(() => {
-        // Si durant la gràcia s'ha perdut la pantalla completa, es demana recuperar-la sense comptar infracció
-        if (!finished && cfg.pantalla && !document.fullscreenElement) showLock(L.salioFull + '. ' + L.seguir, L.continuar, begin);
-      }, GRACIA + 200);
     }
     lock.style.display = 'none';
     $('done').hidden = false;
-    if (end && !tick) { timerEl.style.display = 'block'; tick = setInterval(update, 500); update(); }
+    if (end && !tick) { timerEl.style.display = 'block'; tick = setInterval(update, 500); }
+    if (tabMode) {
+      // Formularios con inicio de sesión: se abren en su propia pestaña y el reloj flota encima
+      const opened = abrirForm();
+      panelTab(opened ? '' : L.popupBlocked);
+      abrirPip();
+    } else {
+      frame = document.createElement('iframe');
+      frame.id = 'frm'; frame.title = 'Formulari'; frame.src = formUrl.toString();
+      $('ex').insertBefore(frame, $('wm'));
+    }
+    update();
+  }
+
+  function abrirForm() {
+    if (formWin && !formWin.closed) { try { formWin.focus(); } catch (e) {} return true; }
+    try { formWin = window.open(tabUrl.toString(), '_blank'); } catch (e) { formWin = null; }
+    return !!formWin;
+  }
+
+  async function abrirPip() {
+    if (!('documentPictureInPicture' in window)) {
+      const n = div(L.noPip, 'pnote'); lock.appendChild(n); return false;
+    }
+    try {
+      pip = await window.documentPictureInPicture.requestWindow({ width: 250, height: 110 });
+      const d = pip.document;
+      d.body.style.cssText = 'margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#202124;color:#fff;font-family:system-ui,sans-serif';
+      pipT = d.createElement('div'); pipT.style.cssText = 'font:700 40px/1 system-ui,sans-serif'; d.body.appendChild(pipT);
+      pipN = d.createElement('div'); pipN.style.cssText = 'font:12px system-ui,sans-serif;opacity:.7;margin-top:6px'; pipN.textContent = name; d.body.appendChild(pipN);
+      pip.addEventListener('pagehide', () => { clearInterval(pipTick); pip = null; pipT = null; });
+      // El reloj se actualiza desde su propia ventana para que el navegador no lo frene en segundo plano
+      pipTick = pip.setInterval(update, 500);
+      update();
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function panelTab(note) {
+    lock.textContent = '';
+    const big = div('', 'pbig'); big.id = 'pbig'; lock.appendChild(big);
+    lock.appendChild(div(L.tabInfo));
+    if (note) lock.appendChild(div(note, 'pnote'));
+    const row = div('', 'pbtns');
+    row.append(btn(L.openForm, () => { if (abrirForm()) panelTab(''); }), btn(L.pipBtn, () => abrirPip()));
+    lock.appendChild(row);
+    lock.style.display = 'flex';
   }
 
   function update() {
+    if (!end || finished) return;
     const left = Math.max(0, end - Date.now());
-    timerEl.textContent = mmss(left);
+    const t = mmss(left);
+    timerEl.textContent = t;
     timerEl.classList.toggle('warn', left <= 300000 && left > 60000);
     timerEl.classList.toggle('danger', left <= 60000);
+    const big = $('pbig'); if (big) big.textContent = t;
+    if (pipT) {
+      pipT.textContent = t;
+      pip.document.body.style.background = left <= 60000 ? '#d93025' : left <= 300000 ? '#e37400' : '#202124';
+    }
     if (left === 0) cerrar(L.tiempoFin);
   }
 
   function cerrar(msg) {
     if (finished) return;
-    finished = true; clearInterval(tick); clearTimeout(readyTimer);
-    ls.set(KD, '1'); ls.del(KE); ls.del(KI);
+    finished = true; clearInterval(tick); clearInterval(pipTick);
+    ls.del(KE); ls.del(KN);
     if (frame) { frame.src = 'about:blank'; frame.remove(); frame = null; }
+    try { if (formWin && !formWin.closed) formWin.close(); } catch (e) {}
+    if (pipT) { pipT.textContent = L.timeUpShort; pip.document.body.style.background = '#d93025'; }
     timerEl.style.display = 'none'; $('done').hidden = true;
-    if (document.fullscreenElement && document.exitFullscreen) { try { document.exitFullscreen(); } catch (e) {} }
-    showLock(msg);
+    card(msg);
   }
-
-  function salida(motivo, grace) {
-    if (!started || finished) return;
-    if (grace && Date.now() < graceUntil) return;
-    const now = Date.now();
-    if (now - lastInf < 1500) return;
-    lastInf = now;
-    if (cfg.fallos > 0) {
-      infr++; ls.set(KI, infr);
-      if (infr >= cfg.fallos) return cerrar(L.demasiadas);
-      showLock(motivo + '. ' + L.infr(infr, cfg.fallos), L.continuar, begin);
-    } else {
-      showLock(motivo + '. ' + L.seguir, L.continuar, begin);
-    }
-  }
-
-  // Mensajes de la extensión que vive dentro del formulario
-  window.addEventListener('message', e => {
-    if (!frame || e.source !== frame.contentWindow) return;
-    const m = e.data || {};
-    if (m.ft === 'ready' && !ready) {
-      ready = true; clearTimeout(readyTimer);
-      if (!started && !finished) startExam();
-    } else if (m.ft === 'infr') {
-      salida(L[m.code] || L.comando);
-    }
-  });
-
-  document.addEventListener('fullscreenchange', () => { if (cfg.pantalla && !document.fullscreenElement) salida(L.salioFull, true); });
-  if (cfg.fallos > 0) {
-    document.addEventListener('visibilitychange', () => { if (document.hidden) salida(L.salioTab, true); });
-    // Si el focus passa al formulari (iframe) la finestra continua tenint el focus
-    window.addEventListener('blur', () => setTimeout(() => { if (!document.hasFocus()) salida(L.salioFoco, true); }, 1500));
-  }
-  if (cfg.prot) {
-    // Atajos de captura cuando el foco está en la página que envuelve el formulario
-    document.addEventListener('keydown', e => { if (started && !e.repeat && e.metaKey && e.shiftKey) { e.preventDefault(); salida(L.captura); } }, true);
-    document.addEventListener('keyup', e => { if (started && e.key === 'PrintScreen') salida(L.captura); }, true);
-  }
-  window.addEventListener('beforeunload', e => { if (started && !finished) { e.preventDefault(); e.returnValue = ''; } });
 
   $('done').textContent = L.hecho;
   $('done').onclick = () => { if (confirm(L.confirmHecho)) cerrar(L.finalizado); };
-
+  marca();
   gate();
 }
 
