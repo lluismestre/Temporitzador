@@ -56,6 +56,8 @@ body.exam{overflow:hidden;background:#202124}
 .pbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 #lock .pbtns button{font-size:15px;padding:10px 16px}
 #lock .pnote{font-size:14px;opacity:.75;max-width:440px}
+#help{background:#3c4043;color:#fff;border:0;border-radius:8px;padding:6px 12px;font:700 14px system-ui,sans-serif;cursor:pointer}
+#lock a.lnk{background:#3c4043;color:#fff;border-radius:8px;padding:10px 16px;font:600 15px system-ui,sans-serif;text-decoration:none}
 </style>
 </head>
 <body>
@@ -89,7 +91,7 @@ body.exam{overflow:hidden;background:#202124}
     </section>
     <section class="card">
       <div class="ct"><span class="num">3</span><span data-i18n="tabTitle"></span></div>
-      <label class="sw"><input id="tab" type="checkbox" checked><span class="slider"></span><span data-i18n="tab"></span></label>
+      <label class="sw"><input id="tab" type="checkbox"><span class="slider"></span><span data-i18n="tab"></span></label>
       <small data-i18n="tabHint"></small>
     </section>
     <section class="card">
@@ -105,7 +107,7 @@ body.exam{overflow:hidden;background:#202124}
 </div>
 
 <div id="ex" hidden>
-  <div id="bar"><button id="done" hidden></button><span id="who"></span><span id="timer"></span></div>
+  <div id="bar"><button id="done" hidden></button><button id="help" hidden>?</button><span id="who"></span><span id="timer"></span></div>
   <div id="wm"></div>
   <div id="lock"></div>
 </div>
@@ -126,7 +128,7 @@ const TXT = {
     rules: 'Temps', min: 'Minuts', dates: 'Data d’inici i data límit (opcional)', inicio: 'Inici', fin: 'Data límit',
     host: 'Adreça d’aquesta pàgina a internet', hostHint: 'És l’adreça on has publicat aquest fitxer, per exemple https://elteuusuari.github.io/examen/',
     go: 'Crear enllaç', copyLink: 'Copiar enllaç', open: 'Provar', copied: 'Copiat', error: 'Error',
-    note: 'Si el formulari demana inici de sessió, deixa activada l’opció del pas 3. Si és obert (sense «Requereix inici de sessió» ni pujada de fitxers), desactiva-la perquè es vegi dins d’aquesta pàgina.',
+    note: 'Els alumnes han d’iniciar sessió a Google amb el compte del centre (accounts.google.com) abans d’obrir l’enllaç. Si veuen un quadre gris en lloc del formulari, han d’iniciar sessió i recarregar la pàgina.',
     badLink: 'L’enllaç del formulari no és vàlid. Ha de ser el de respondre (…/viewform), no el d’edició ni forms.gle.',
     badHost: 'Escriu al pas 4 l’adreça completa on has publicat aquesta pàgina (comença per https://).',
     badRange: 'La data límit ha de ser posterior a l’inici.', past: 'La data límit ja ha passat.',
@@ -138,17 +140,20 @@ const TXT = {
     tiempoFin: 'El temps ha acabat i el formulari s’ha tancat. Si no havies enviat les respostes, avisa el professorat.',
     hecho: 'Ja he enviat', confirmHecho: 'Prem-ho només després d’haver enviat el formulari. Vols finalitzar?',
     finalizado: 'Finalitzat. Ja pots tancar aquesta pestanya.', badForm: 'Enllaç no vàlid: no hi ha un formulari de Google correcte.',
-    tabTitle: 'Tipus de formulari', intentos: 'Intents permesos',
+    tabTitle: 'Com es mostra el formulari', intentos: 'Intents permesos',
     intentosHint: 'Buit o 0 = sense límit. Es compta per nom en aquest navegador. Per a un únic intent robust, activa «Limitar a 1 resposta» al formulari.',
-    tab: 'El formulari demana iniciar sessió (compte del centre)',
-    tabHint: 'Activa-ho per a formularis del centre o que demanin compte de Google: s’obrirà en una pestanya nova i el rellotge flotant es veurà a sobre (Chrome o Edge d’ordinador). Desactiva-ho si el formulari és obert: es veurà dins d’aquesta pàgina.',
+    tab: 'Obrir en una pestanya nova amb rellotge flotant (opcional)',
+    tabHint: 'Per defecte, el formulari i el temps es veuen junts en aquesta pàgina, també si és del centre: l’alumne només ha d’haver iniciat sessió a Google amb el compte del centre abans d’obrir l’enllaç. Activa aquesta opció només si el formulari no es veu dins la pàgina (Chrome o Edge d’ordinador).',
     continuar: 'Continuar', intentosTxt: n => 'Intents permesos: ' + n + '.',
     sinIntentos: n => 'Has esgotat els ' + n + ' intents permesos.',
     tabInfo: 'Respon el formulari a l’altra pestanya. Aquesta pàgina porta el compte enrere.',
     popupBlocked: 'El navegador ha bloquejat la pestanya del formulari. Prem «Obrir el formulari».',
     openForm: 'Obrir el formulari', pipBtn: 'Rellotge flotant',
     noPip: 'El rellotge flotant només funciona a Chrome o Edge d’ordinador; en altres navegadors, mira el temps en aquesta pestanya.',
-    timeUpShort: 'Temps esgotat'
+    timeUpShort: 'Temps esgotat',
+    signin: 'Iniciar sessió a Google', previo: 'Abans de començar, inicia sessió a Google amb el compte del centre.',
+    ayuda: 'Si no veus el formulari (quadre gris), inicia sessió a Google amb el compte del centre en una altra pestanya i recarrega aquesta pàgina. El teu temps continua comptant.',
+    recargar: 'Recarregar', volver: 'Tornar a l’examen'
   },
   es: {
     gtitle: 'Temporizador para formularios', gsub: 'Crea un enlace para tu formulario. Cualquiera lo abre, sin instalar nada.',
@@ -157,7 +162,7 @@ const TXT = {
     rules: 'Tiempo', min: 'Minutos', dates: 'Fecha de inicio y fecha límite (opcional)', inicio: 'Inicio', fin: 'Fecha límite',
     host: 'Dirección de esta página en internet', hostHint: 'Es la dirección donde has publicado este archivo, por ejemplo https://tuusuario.github.io/examen/',
     go: 'Crear enlace', copyLink: 'Copiar enlace', open: 'Probar', copied: 'Copiado', error: 'Error',
-    note: 'Si el formulario pide inicio de sesión, deja activada la opción del paso 3. Si es abierto (sin «Requiere iniciar sesión» ni subida de archivos), desactívala para que se vea dentro de esta página.',
+    note: 'Los alumnos deben iniciar sesión en Google con la cuenta del centro (accounts.google.com) antes de abrir el enlace. Si ven un cuadro gris en lugar del formulario, deben iniciar sesión y recargar la página.',
     badLink: 'El enlace del formulario no es válido. Debe ser el de responder (…/viewform), no el de edición ni forms.gle.',
     badHost: 'Escribe en el paso 4 la dirección completa donde has publicado esta página (empieza por https://).',
     badRange: 'La fecha límite debe ser posterior al inicio.', past: 'La fecha límite ya pasó.',
@@ -169,17 +174,20 @@ const TXT = {
     tiempoFin: 'El tiempo terminó y el formulario se cerró. Si no habías enviado las respuestas, avisa a tu docente.',
     hecho: 'Ya he enviado', confirmHecho: 'Púlsalo solo después de haber enviado el formulario. ¿Quieres finalizar?',
     finalizado: 'Finalizado. Ya puedes cerrar esta pestaña.', badForm: 'Enlace no válido: falta un formulario de Google correcto.',
-    tabTitle: 'Tipo de formulario', intentos: 'Intentos permitidos',
+    tabTitle: 'Cómo se muestra el formulario', intentos: 'Intentos permitidos',
     intentosHint: 'Vacío o 0 = sin límite. Se cuenta por nombre en este navegador. Para un único intento robusto, activa «Limitar a 1 respuesta» en el formulario.',
-    tab: 'El formulario pide iniciar sesión (cuenta del centro)',
-    tabHint: 'Actívalo para formularios del centro o que pidan cuenta de Google: se abrirá en una pestaña nueva y el reloj flotante se verá encima (Chrome o Edge de ordenador). Desactívalo si el formulario es abierto: se verá dentro de esta página.',
+    tab: 'Abrir en una pestaña nueva con reloj flotante (opcional)',
+    tabHint: 'Por defecto, el formulario y el tiempo se ven juntos en esta página, también si es del centro: el alumno solo debe haber iniciado sesión en Google con la cuenta del centro antes de abrir el enlace. Activa esta opción solo si el formulario no se ve dentro de la página (Chrome o Edge de ordenador).',
     continuar: 'Continuar', intentosTxt: n => 'Intentos permitidos: ' + n + '.',
     sinIntentos: n => 'Has agotado los ' + n + ' intentos permitidos.',
     tabInfo: 'Responde el formulario en la otra pestaña. Esta página lleva la cuenta atrás.',
     popupBlocked: 'El navegador ha bloqueado la pestaña del formulario. Pulsa «Abrir el formulario».',
     openForm: 'Abrir el formulario', pipBtn: 'Reloj flotante',
     noPip: 'El reloj flotante solo funciona en Chrome o Edge de ordenador; en otros navegadores, mira el tiempo en esta pestaña.',
-    timeUpShort: 'Tiempo agotado'
+    timeUpShort: 'Tiempo agotado',
+    signin: 'Iniciar sesión en Google', previo: 'Antes de empezar, inicia sesión en Google con la cuenta del centro.',
+    ayuda: 'Si no ves el formulario (cuadro gris), inicia sesión en Google con la cuenta del centro en otra pestaña y recarga esta página. Tu tiempo sigue contando.',
+    recargar: 'Recargar', volver: 'Volver al examen'
   },
   en: {
     gtitle: 'Timer for forms', gsub: 'Create a link for your form. Anyone can open it, nothing to install.',
@@ -188,7 +196,7 @@ const TXT = {
     rules: 'Time', min: 'Minutes', dates: 'Start date and deadline (optional)', inicio: 'Start', fin: 'Deadline',
     host: 'Online address of this page', hostHint: 'The address where you published this file, for example https://yourname.github.io/exam/',
     go: 'Create link', copyLink: 'Copy link', open: 'Test', copied: 'Copied', error: 'Error',
-    note: 'If the form requires sign-in, leave the step 3 option on. If it is open (no “Requires sign in” and no file uploads), turn it off so it shows inside this page.',
+    note: 'Students must sign in to Google with their school account (accounts.google.com) before opening the link. If they see a grey box instead of the form, they must sign in and reload the page.',
     badLink: 'The form link is not valid. It must be the response link (…/viewform), not the edit link or forms.gle.',
     badHost: 'Type in step 4 the full address where you published this page (starts with https://).',
     badRange: 'The deadline must be after the start.', past: 'The deadline has already passed.',
@@ -200,17 +208,20 @@ const TXT = {
     tiempoFin: 'Time is up and the form has been closed. If you had not submitted your answers, tell your teacher.',
     hecho: 'I have submitted', confirmHecho: 'Press this only after submitting the form. Do you want to finish?',
     finalizado: 'Finished. You can close this tab now.', badForm: 'Invalid link: there is no valid Google Form.',
-    tabTitle: 'Form type', intentos: 'Attempts allowed',
+    tabTitle: 'How the form is shown', intentos: 'Attempts allowed',
     intentosHint: 'Empty or 0 = unlimited. Counted by name in this browser. For a robust single attempt, turn on “Limit to 1 response” in the form.',
-    tab: 'The form requires sign-in (school account)',
-    tabHint: 'Turn it on for school forms or forms that ask for a Google account: it opens in a new tab and a floating clock stays on top (desktop Chrome or Edge). Turn it off if the form is open: it shows inside this page.',
+    tab: 'Open in a new tab with a floating clock (optional)',
+    tabHint: 'By default, the form and the timer are shown together on this page, even for school forms: students only need to be signed in to Google with their school account before opening the link. Turn this on only if the form does not show inside the page (desktop Chrome or Edge).',
     continuar: 'Continue', intentosTxt: n => 'Attempts allowed: ' + n + '.',
     sinIntentos: n => 'You have used all ' + n + ' allowed attempts.',
     tabInfo: 'Answer the form in the other tab. This page keeps the countdown.',
     popupBlocked: 'The browser blocked the form tab. Press “Open the form”.',
     openForm: 'Open the form', pipBtn: 'Floating clock',
     noPip: 'The floating clock only works in desktop Chrome or Edge; in other browsers, check the time in this tab.',
-    timeUpShort: 'Time is up'
+    timeUpShort: 'Time is up',
+    signin: 'Sign in to Google', previo: 'Before you start, sign in to Google with your school account.',
+    ayuda: 'If you cannot see the form (grey box), sign in to Google with your school account in another tab and reload this page. Your time keeps running.',
+    recargar: 'Reload', volver: 'Back to the exam'
   }
 };
 
@@ -298,7 +309,7 @@ function exam() {
   const div = (txt, cls) => { const e = document.createElement('div'); e.textContent = txt; if (cls) e.className = cls; return e; };
   const btn = (txt, fn) => { const b = document.createElement('button'); b.textContent = txt; b.onclick = fn; return b; };
 
-  function card(msg, btnText, fn, askName) {
+  function card(msg, btnText, fn, askName, link) {
     lock.textContent = '';
     lock.appendChild(div(msg));
     let inp = null;
@@ -312,6 +323,11 @@ function exam() {
         }
         fn();
       }));
+    }
+    if (link) {
+      const a = document.createElement('a');
+      a.className = 'lnk'; a.textContent = link.text; a.href = link.href; a.target = '_blank'; a.rel = 'noopener';
+      lock.appendChild(a);
     }
     lock.style.display = 'flex';
   }
@@ -357,7 +373,8 @@ function exam() {
     if (min) parts.push(L.tienes(min));
     if (maxInt) parts.push(L.intentosTxt(maxInt));
     if (fin) parts.push(L.cierra(fecha(fin)));
-    card(parts.join('\n'), end ? L.continuar : L.comenzar, begin, !name);
+    if (!tabMode) parts.push(L.previo);
+    card(parts.join('\n'), end ? L.continuar : L.comenzar, begin, !name, tabMode ? null : { text: L.signin, href: 'https://accounts.google.com' });
   }
 
   function begin() {
@@ -383,6 +400,7 @@ function exam() {
       frame = document.createElement('iframe');
       frame.id = 'frm'; frame.title = 'Formulari'; frame.src = formUrl.toString();
       $('ex').insertBefore(frame, $('wm'));
+      $('help').hidden = false;
     }
     update();
   }
@@ -444,12 +462,22 @@ function exam() {
     if (frame) { frame.src = 'about:blank'; frame.remove(); frame = null; }
     try { if (formWin && !formWin.closed) formWin.close(); } catch (e) {}
     if (pipT) { pipT.textContent = L.timeUpShort; pip.document.body.style.background = '#d93025'; }
-    timerEl.style.display = 'none'; $('done').hidden = true;
+    timerEl.style.display = 'none'; $('done').hidden = true; $('help').hidden = true;
     card(msg);
   }
 
   $('done').textContent = L.hecho;
   $('done').onclick = () => { if (confirm(L.confirmHecho)) cerrar(L.finalizado); };
+  $('help').onclick = () => {
+    lock.textContent = '';
+    lock.appendChild(div(L.ayuda));
+    const row = div('', 'pbtns');
+    const a = document.createElement('a');
+    a.className = 'lnk'; a.textContent = L.signin; a.href = 'https://accounts.google.com'; a.target = '_blank'; a.rel = 'noopener';
+    row.append(a, btn(L.recargar, () => location.reload()), btn(L.volver, () => { lock.style.display = 'none'; }));
+    lock.appendChild(row);
+    lock.style.display = 'flex';
+  };
   marca();
   gate();
 }
